@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Ручна правка 1: власна назва вкладки -->
+  <title>Мар'ян — Гайд по іграх, FPS і мініквіз</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b33;
+      --surface-2: #1a2544;
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --border: rgba(148, 163, 184, 0.2);
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
+
+    body.light {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #e8eef8;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #7e22ce;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.16), transparent 45%),
+                  radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 44px 0 32px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 24px 0 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card .icon {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .score-badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .question {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .question h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--bad);
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">⚡ Плавний хід</div>
+      <button id="themeToggle" class="btn btn-ghost" type="button">☀️ Світла тема</button>
+    </header>
+
+    <section class="hero">
+      <h1>Швидкість, відгук і фокус у грі</h1>
+      <p>Короткий інтерактивний гайд про те, як стабільна продуктивність і чистий інтерфейс впливають на комфорт під час гри та роботи.</p>
+      <button id="scrollQuiz" class="btn" type="button">Пройти мініквіз</button>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="icon">🚀</div>
+        <h2>Стабільний FPS</h2>
+        <p>Рівний кадрейт без різких просідань важливіший за пікові цифри — картинка залишається плавною у динамічних моментах.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🖱️</div>
+        <h2>Низька затримка</h2>
+        <p>Повноекранний режим, вимкнені зайві фонові процеси та точні налаштування керування зменшують затримку між дією і кадром.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🧠</div>
+        <h2>Короткі сесії</h2>
+        <p>Чергування фокусованих раундів і коротких перерв допомагає зберігати концентрацію та точність реакції.</p>
+      </article>
+    </section>
+
+    <section id="quizSection" class="quiz-box">
+      <div class="quiz-top">
+        <h2>Мініперевірка на 3 запитання</h2>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <span id="scoreBadge" class="score-badge">Бали: 0 / 3</span>
+          <button id="resetQuiz" class="btn btn-ghost" type="button">Скинути</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <footer>
+      <!-- Ручна правка 2: підпис автора перед здачею -->
+      <p>Створено: Мар'ян, 10 клас, 2026</p>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      themeToggle.textContent = isLight ? "🌙 Темна тема" : "☀️ Світла тема";
+    });
+
+    document.getElementById("scrollQuiz").addEventListener("click", () => {
+      document.getElementById("quizSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    const questions = [
+      {
+        q: "1. Що найважливіше для плавного сприйняття в динамічній сцені?",
+        options: ["Відсутність різких просідань FPS", "Максимально яскраві шпалери", "Відкритий браузер у фоні"],
+        correct: 0,
+        explain: "Стабільний FPS без фризів дає прогнозований рух кадрів."
+      },
+      {
+        q: "2. Який режим вікна зазвичай допомагає уникнути зайвого композитингу на ПК?",
+        options: ["Повноекранний режим", "Згорнуте вікно", "Режим читання"],
+        correct: 0,
+        explain: "Повноекранний режим зазвичай напряму віддає вивід екрана додатку."
+      },
+      {
+        q: "3. Навіщо робити короткі перерви під час тривалих тренувань?",
+        options: ["Щоб відновити увагу і знизити втому", "Щоб видалити файл index.html", "Щоб вимкнути звук у системі"],
+        correct: 0,
+        explain: "Короткий відпочинок допомагає зберегти концентрацію та точність."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quizContainer");
+    const scoreBadge = document.getElementById("scoreBadge");
+    let answered = {};
+
+    function updateScore() {
+      let score = 0;
+      questions.forEach((item, idx) => {
+        if (answered[idx] === item.correct) score++;
+      });
+      scoreBadge.textContent = `Бали: ${score} / ${questions.length}`;
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = "";
+      questions.forEach((item, qIdx) => {
+        const block = document.createElement("div");
+        block.className = "question";
+
+        const title = document.createElement("h3");
+        title.textContent = item.q;
+        block.appendChild(title);
+
+        const opts = document.createElement("div");
+        opts.className = "options";
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = optText;
+
+          if (answered[qIdx] !== undefined) {
+            if (oIdx === item.correct) btn.classList.add("correct");
+            else if (oIdx === answered[qIdx]) btn.classList.add("wrong");
+          }
+
+          btn.addEventListener("click", () => {
+            answered[qIdx] = oIdx;
+            renderQuiz();
+            updateScore();
+          });
+
+          opts.appendChild(btn);
+        });
+
+        if (answered[qIdx] !== undefined) {
+          const isRight = answered[qIdx] === item.correct;
+          fb.textContent = (isRight ? "✅ Правильно! " : "❌ Не зовсім. ") + item.explain;
+        }
+
+        block.appendChild(opts);
+        block.appendChild(fb);
+        quizContainer.appendChild(block);
+      });
+    }
+
+    document.getElementById("resetQuiz").addEventListener("click", () => {
+      answered = {};
+      renderQuiz();
+      updateScore();
+    });
+
+    renderQuiz();
+    updateScore();
+  </script>
+</body>
+</html>
